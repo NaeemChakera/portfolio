@@ -106,7 +106,6 @@ export const GITHUB_USER = "NaeemChakera";
 // Starred repos to keep off the site anyway (spacing/case/dashes ignored).
 export const hiddenRepos: string[] = [
   "Ebooks for Cambridge",
-  "Visa-Appointment-Finder",
   "RealEstateVOmit", // shown as a curated entry below, without a repo link
   "Facial-Recognition-Project",
 ];
@@ -123,6 +122,13 @@ export const projects: ProjectEntry[] = [
     description:
       "Developing a Meta Quest 3 app with Android XR for Sairyo, mentored by Fazal Sadikali, using AI agents to speed up prototyping and iteration.",
     tags: ["Android XR", "Meta Quest 3", "AI Agents", "In progress"],
+  },
+  {
+    name: "Visa-Appointment-Finder",
+    description:
+      "My adaptation of Soroosh Noorzad's us_visa_scheduler project, which watches for earlier U.S. visa appointments. I added support for the embassy in Nairobi, Amazon SNS alerts, and fuller error logs.",
+    tags: ["Python", "Selenium", "AWS SNS"],
+    href: "https://github.com/NaeemChakera/Visa-Appointment-Finder",
   },
   {
     name: "Cakeology",
