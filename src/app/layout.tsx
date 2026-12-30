@@ -3,6 +3,7 @@ import { Courier_Prime, Space_Grotesk } from "next/font/google";
 import { CursorOrbit } from "@/components/cursor-orbit";
 import { MountainWireframe } from "@/components/mountain-wireframe";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_URL } from "@/lib/data";
 import "./globals.css";
 
 const courierPrime = Courier_Prime({
@@ -17,10 +18,26 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "700"],
 });
 
+const title = "Naeem Chakera — Computer Engineering";
+const description =
+  "Portfolio of Naeem Chakera, a Computer Engineering student at Colorado State University building hardware and software with AI agents as teammates.";
+
 export const metadata: Metadata = {
-  title: "Naeem Chakera — Computer Engineering",
-  description:
-    "Portfolio of Naeem Chakera, a Computer Engineering student at Colorado State University building hardware and software with AI agents as teammates.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Naeem Chakera",
+    title,
+    description,
+    images: [
+      { url: "/naeem-bike-photo.jpg", width: 1000, height: 1000, alt: "Naeem Chakera" },
+    ],
+  },
+  twitter: { card: "summary" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,6 +47,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${courierPrime.variable} ${spaceGrotesk.variable}`}
     >
+      <head>
+        {/* Sections fade in via JS (reveal.tsx); show them without it too. */}
+        <noscript>
+          <style>{".reveal{opacity:1;transform:none;filter:none}"}</style>
+        </noscript>
+      </head>
       <body className="min-h-screen antialiased selection:bg-accent">
         <ThemeProvider
           attribute="class"

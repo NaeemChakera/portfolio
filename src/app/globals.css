@@ -16,7 +16,7 @@
   --color-ink: #1E1F21;      /* Neutral1100 */
   --color-muted: #6B6E76;    /* Neutral700 */
   --color-border: #DDDEE1;   /* Neutral300 */
-  --color-accent: #1F845A;   /* Green700 */
+  --color-accent: #216E4E;   /* Green800 — Green700 misses 4.5:1 on --color-bg */
   --color-accent-2: #BD5B00; /* Orange700 */
 }
 
@@ -26,7 +26,7 @@
   --color-ink: #E2E3E4;      /* DarkNeutral1100 */
   --color-muted: #96999E;    /* DarkNeutral700 */
   --color-border: #303134;   /* DarkNeutral300 */
-  --color-accent: #4BCE97;   /* Green400 — mirrors Green700 per Atlassian's symmetry rule */
+  --color-accent: #4BCE97;   /* Green400 */
   --color-accent-2: #FCA700; /* Orange400 — mirrors Orange700 */
 }
 
@@ -48,6 +48,13 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* The nav has a second row on phones, so anchors need extra clearance. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 2rem;
+  }
 }
 
 body {

@@ -1,3 +1,5 @@
+export const SITE_URL = "https://naeem.chakera.uk";
+
 export const profile = {
   name: "Naeem Chakera",
   role: "Computer Engineering Student",
@@ -102,7 +104,12 @@ export type ProjectEntry = {
 export const GITHUB_USER = "NaeemChakera";
 
 // Starred repos to keep off the site anyway (spacing/case/dashes ignored).
-export const hiddenRepos: string[] = ["Ebooks for Cambridge"];
+export const hiddenRepos: string[] = [
+  "Ebooks for Cambridge",
+  "Visa-Appointment-Finder",
+  "RealEstateVOmit", // shown as a curated entry below, without a repo link
+  "Facial-Recognition-Project",
+];
 
 export const projects: ProjectEntry[] = [
   {
@@ -118,25 +125,17 @@ export const projects: ProjectEntry[] = [
     tags: ["Android XR", "Meta Quest 3", "AI Agents", "In progress"],
   },
   {
-    name: "Visa-Appointment-Finder",
-    description:
-      "Automates checking U.S. visa appointment slots so users don't have to sit and refresh the scheduling portal manually — scripted login flow, repeated checks, and notifications when earlier dates open up.",
-    tags: ["Python", "Automation", "Web Scraping"],
-    href: "https://github.com/NaeemChakera/Visa-Appointment-Finder",
-  },
-  {
     name: "Cakeology",
     description:
-      "Designed and built the website for Cakeology, my family's bakery — translating its product line and services into a mobile-friendly online catalog that gives customers a clear way to browse and order.",
+      "Built and manage the website for Cakeology, my family's bakery — customizing an HTML Codex template into a mobile-friendly catalog of its products and services.",
     tags: ["HTML", "CSS", "Branding"],
     href: "https://github.com/NaeemChakera/cakeologyke.com",
   },
   {
     name: "RealEstateVOmit",
     description:
-      "Scrapes real estate listings into clean, structured datasets — pagination, field extraction, de-duplication — and turns selected properties into printable PDF reports for agents and clients, served from a live web app.",
-    tags: ["Python", "Web Scraping", "Next.js", "PDF Reports"],
-    href: "https://github.com/NaeemChakera/RealEstateVOmit",
+      "Team project: a web app that looks up a property in Charlotte County, Florida's public records and fills its details into a printable purchase-agreement PDF.",
+    tags: ["TypeScript", "Next.js", "Web Scraping", "PDF Generation"],
     homepage: "https://revom.vercel.app/",
   },
   {
@@ -145,13 +144,6 @@ export const projects: ProjectEntry[] = [
       "A desktop tool that reads any PDF aloud — pick a file with a Tkinter dialog, pull text page-by-page with PyPDF2, and have pyttsx3 speak it back.",
     tags: ["Python", "PyPDF2", "Text-to-Speech"],
     href: "https://github.com/NaeemChakera/Python-PDF-Reader",
-  },
-  {
-    name: "Facial Recognition Project",
-    description:
-      "Compares two photos to determine whether they show the same person — detects faces, generates encodings, and reports a match distance with bounding boxes drawn over each face.",
-    tags: ["Python", "OpenCV", "dlib"],
-    href: "https://github.com/NaeemChakera/Facial-Recognition-Project",
   },
   {
     name: "Light Switch Plate",
@@ -219,14 +211,14 @@ export const posts: PostEntry[] = [
     summary:
       "ECE 202 design project: measured a bike dynamo's raw AC output across pedaling speeds, then integrated an LM2596 buck converter to turn the fluctuating output into a stable, speed-independent voltage.",
     tags: ["Analog Circuits", "LM2596", "Hardware"],
-    href: "https://www.linkedin.com/posts/naeemchakera_computerengineering-csu-hardwaredesign-activity-7511597831112093696-L0PL?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADOm-8wBjpd2OdfddJYrY2rVcJeys9FkalQ",
+    href: "https://www.linkedin.com/posts/naeemchakera_computerengineering-csu-hardwaredesign-activity-7511597831112093696-L0PL",
   },
   {
     title: "Toyota Hilux Bike Rack",
     summary:
       "Designed drag-reducing rack geometry and universal mounting clamps in Blender as a cost-effective alternative to imported racks, then fabricated it with local craftsmen from welded metal tubing and validated its load-bearing safety.",
     tags: ["Blender", "CAD", "Fabrication"],
-    href: "https://www.linkedin.com/posts/naeemchakera_cad-mechanicaldesign-productdesign-activity-7511611582980718592-g9UD?utm_source=share&utm_medium=member_desktop&rcm=ACoAADOm-8wBjpd2OdfddJYrY2rVcJeys9FkalQ",
+    href: "https://www.linkedin.com/posts/naeemchakera_cad-mechanicaldesign-productdesign-activity-7511611582980718592-g9UD",
   },
 ];
 

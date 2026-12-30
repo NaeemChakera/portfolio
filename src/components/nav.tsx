@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profile } from "@/lib/data";
@@ -16,10 +16,19 @@ const links = [
 
 export function Nav() {
   const [active, setActive] = useState<string>("about");
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Phones: keep the current section's link visible in the scrolling row.
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.querySelector<HTMLElement>(`a[href="#${active}"]`)?.parentElement;
+    if (!list || !item) return;
+    list.scrollTo({ left: item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2 });
+  }, [active]);
 
   useEffect(() => {
     const ids = links.map((l) => l.id);
-    const navOffset = 96; // roughly the sticky header height
+    const navOffset = 120; // just past where a clicked section lands
 
     function updateActive() {
       const scrollBottom = window.scrollY + window.innerHeight;
@@ -56,19 +65,23 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-y-2 px-6 pt-4 pb-2 sm:pb-4">
         <a href="#top" className="font-mono text-sm text-ink">
           {profile.name.toLowerCase()}
           <span className="text-accent">@</span>csu
           <span className="cursor-blink text-accent">_</span>
         </a>
 
-        <ul className="hidden sm:flex items-center gap-1 font-mono text-sm">
+        {/* Phones: a full-width, side-scrolling second row. */}
+        <ul
+          ref={listRef}
+          className="relative order-last flex w-full items-center gap-1 overflow-x-auto [scrollbar-width:none] font-mono text-sm sm:order-none sm:w-auto sm:overflow-visible"
+        >
           {links.map((link) => (
-            <li key={link.id} className="relative">
+            <li key={link.id} className="relative shrink-0">
               <a
                 href={`#${link.id}`}
-                className={`block px-3 py-1.5 transition-colors ${
+                className={`block px-2 py-1.5 sm:px-3 transition-colors ${
                   active === link.id
                     ? "text-accent"
                     : "text-muted hover:text-ink"
@@ -79,7 +92,7 @@ export function Nav() {
               {active === link.id && (
                 <motion.span
                   layoutId="nav-indicator"
-                  className="absolute inset-x-2 -bottom-[1px] h-[2px] bg-accent"
+                  className="absolute inset-x-2 bottom-0 sm:-bottom-[1px] h-[2px] bg-accent"
                   transition={{ type: "spring", stiffness: 400, damping: 35 }}
                 />
               )}
